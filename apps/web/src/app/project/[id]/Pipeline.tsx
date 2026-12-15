@@ -8,41 +8,22 @@ export default function Pipeline({
   total,
   translated,
   approved,
-  flagged,
 }: {
   project: Project;
   total: number;
   translated: number;
   approved: number;
-  flagged: number;
 }) {
-  const stages: { label: string; note: string; state: State }[] = [
-    { label: "Scan", note: `${total} keys`, state: total > 0 ? "done" : "current" },
+  const stages: { label: string; state: State }[] = [
+    { label: "Scan", state: total > 0 ? "done" : "current" },
     {
       label: "Translate",
-      note: `${translated}/${total}`,
       state: translated === 0 ? "todo" : translated < total ? "current" : "done",
     },
-    {
-      label: "QA",
-      note: translated === 0 ? "waiting" : flagged > 0 ? `${flagged} flagged` : "clean",
-      state: translated === 0 ? "todo" : "done",
-    },
-    {
-      label: "Review",
-      note: `${approved} approved`,
-      state: approved === 0 ? "todo" : approved < total ? "current" : "done",
-    },
-    {
-      label: "Apply",
-      note: project.appliedAt ? "km written" : "not yet",
-      state: project.appliedAt ? "done" : "todo",
-    },
-    {
-      label: "Export",
-      note: project.exportedBranch ?? "not yet",
-      state: project.exportedAt ? "done" : "todo",
-    },
+    { label: "QA", state: translated === 0 ? "todo" : "done" },
+    { label: "Review", state: approved === 0 ? "todo" : approved < total ? "current" : "done" },
+    { label: "Apply", state: project.appliedAt ? "done" : "todo" },
+    { label: "Export", state: project.exportedAt ? "done" : "todo" },
   ];
 
   if (!stages.some((s) => s.state === "current")) {
@@ -58,7 +39,6 @@ export default function Pipeline({
             {s.state === "done" ? <IconCheck /> : i + 1}
           </span>
           <span className="pipe-label">{s.label}</span>
-          <span className="pipe-note">{s.note}</span>
         </li>
       ))}
     </ol>

@@ -52,7 +52,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
           total={keys.length}
           translated={translated}
           approved={approved}
-          flagged={flagged}
         />
         <div className="tiles">
           <div className="tile"><div className="n">{keys.length}</div><div className="l">keys</div></div>
