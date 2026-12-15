@@ -20,12 +20,12 @@ npm run dev                         # http://localhost:3210
 
 Click **Try the demo shop** — Srok copies `fixtures/demo-shop` (Borey Coffee, a Next.js app with 40 keys + hardcoded strings) into a fresh git repo, then:
 
-1. **Scan** — finds `locales/en.json`, flattens 40 keys, flags hardcoded UI strings in JSX.
+1. **Scan** — finds `locales/en.json` (or an `en.ts` / `en.js` locale module), flattens 40 keys, flags hardcoded UI strings in JSX.
 2. **Glossary** — brand terms stay in English; `order → ការកម្ម៉ង់`, `checkout → គិតលុយ`, tone = formal.
 3. **Translate** — batches of 20 strings through Nexus `auto`; every batch records the model that actually served it.
 4. **QA** — flags: not translated, no Khmer script, text expansion (overflow risk), glossary violations.
 5. **Review** — fix or approve each string in the table; edits are instant.
-6. **Apply** — writes `locales/km.json` to the target repo.
+6. **Apply** — writes `locales/km.json` (or `km.ts` next to an `en.ts`, keeping its types and comments) to the target repo.
 7. **Export** — branch `srok/km` + commit, ready for a PR.
 
 ## CLI
@@ -64,7 +64,8 @@ evidence/runs     measured run receipts
 
 ## Scope notes
 
-- Supports apps with a `locales/en.json` (or `messages/`, `i18n/`, `lang/`, `translations/`) — Next.js detected, framework-agnostic otherwise. Unrecognized layouts still work in JSON-only mode; JSX hardcoded strings are reported for migration rather than auto-codemodded in this version.
+- Supports apps whose English strings live in `locales/`, `messages/`, `i18n/`, `lang/`, or `translations/` as either `en.json` or an `en.ts` / `en.js` / `en.mjs` module exporting a nested object. That covers next-intl, i18next, vue-i18n and svelte-i18n. Modules are parsed statically — comments, type aliases and `as const` are preserved when writing `km.ts`, and non-string values (arrays, numbers) are left untouched.
+- Not supported: gettext `.po`, YAML, Flutter `.arb`, iOS `.strings`, Android `strings.xml`, and non-JS ecosystems. JSX hardcoded strings are reported for migration rather than auto-codemodded in this version.
 - Built during the buildathon window (started Dec 15, 2026).
 
 ## Credits & disclosure

@@ -55,7 +55,9 @@ export default function CreateProjectForm({ demoPath }: { demoPath: string }) {
       </div>
       {error && <p className="small" style={{ color: "var(--error)", marginBottom: 0 }}>{error}</p>}
       <p className="small muted" style={{ marginBottom: 0 }}>
-        The demo copies <span className="mono">fixtures/demo-shop</span> into a fresh git repo and scans it — nothing in this repo is modified.
+        Works with <span className="mono">en.json</span> or <span className="mono">en.ts</span> locale files. The demo
+        copies <span className="mono">fixtures/demo-shop</span> into a fresh git repo and scans it — nothing in this
+        repo is modified.
       </p>
     </div>
   );

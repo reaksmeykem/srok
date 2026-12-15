@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { HardcodedString, KeyEntry, ScanResult } from "./types";
+import { isModuleLocaleFile, parseLocaleModule } from "./localemodule";
 
 const SKIP_DIRS = new Set([
   "node_modules", ".git", ".next", "dist", "build", "out", "vendor",
@@ -50,12 +51,17 @@ function findLocaleFile(projectPath: string): string | null {
   const candidates: string[] = [];
   walk(projectPath, 5, (file) => {
     const dir = path.basename(path.dirname(file));
-    if (LOCALE_DIR_NAMES.has(dir) && path.basename(file) === "en.json") {
-      candidates.push(file);
-    }
+    const base = path.basename(file).toLowerCase();
+    if (!LOCALE_DIR_NAMES.has(dir)) return;
+    if (base === "en.json" || isModuleLocaleFile(base)) candidates.push(file);
   });
   if (candidates.length === 0) return null;
-  candidates.sort((a, b) => a.length - b.length);
+  // prefer JSON when both exist; otherwise the shortest path wins
+  candidates.sort((a, b) => {
+    const aj = a.toLowerCase().endsWith(".json") ? 0 : 1;
+    const bj = b.toLowerCase().endsWith(".json") ? 0 : 1;
+    return aj - bj || a.length - b.length;
+  });
   return candidates[0];
 }
 
@@ -122,8 +128,12 @@ export function scanProject(projectPath: string): ScanResult {
   const localeFile = findLocaleFile(projectPath);
   const keys: KeyEntry[] = [];
   if (localeFile) {
-    const raw = JSON.parse(fs.readFileSync(localeFile, "utf8"));
-    keys.push(...flatten(raw, ""));
+    const raw = fs.readFileSync(localeFile, "utf8");
+    if (localeFile.toLowerCase().endsWith(".json")) {
+      keys.push(...flatten(JSON.parse(raw), ""));
+    } else {
+      keys.push(...parseLocaleModule(raw).entries);
+    }
   }
   const hardcoded = scanHardcoded(projectPath);
   return {

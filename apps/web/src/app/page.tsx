@@ -10,11 +10,20 @@ export default function Home() {
   const demoPath = path.join(repoRoot(), "fixtures", "demo-shop");
   return (
     <>
-      <h1>Projects</h1>
-      <p className="sub">Point Srok at a repo with a <span className="mono">locales/en.json</span> and let it do the rest.</p>
+      <section className="hero">
+        <h1>
+          Localize your app into <span className="khmer">ខ្មែរ</span>.
+        </h1>
+        <p className="hero-sub">
+          Point Srok at a repo with a <span className="mono">locales/en.json</span> — or an{" "}
+          <span className="mono">en.ts</span> module — and it scans, translates, checks, and exports a
+          reviewed Khmer branch.
+        </p>
+      </section>
       <div className="card">
         <CreateProjectForm demoPath={demoPath} />
       </div>
+      <h2>Projects</h2>
       <ProjectList projects={projects.map((p) => ({ id: p.id, name: p.name, path: p.path, keys: p.scan?.keys.length ?? 0, translated: Object.values(p.translations).filter((t) => t.translation).length }))} />
     </>
   );

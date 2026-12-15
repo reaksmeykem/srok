@@ -1,6 +1,7 @@
 export * from "./types";
 export * from "./store";
 export * from "./scanner";
+export * from "./localemodule";
 export * from "./glossary";
 export * from "./translate";
 export * from "./qa";

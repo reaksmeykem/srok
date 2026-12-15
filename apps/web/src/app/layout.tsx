@@ -10,12 +10,22 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap"
+        />
+      </head>
       <body>
         <header className="topbar">
           <a className="brand" href="/">
             ស្រុក <span>Srok</span>
           </a>
-          <span className="tagline">Khmer-first app localizer · Fireworks Nexus</span>
+          <nav className="topbar-right">
+            <a href="https://github.com/reaksmeykem/srok" target="_blank" rel="noreferrer">GitHub</a>
+          </nav>
         </header>
         <main className="container">{children}</main>
       </body>
