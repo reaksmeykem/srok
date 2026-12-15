@@ -20,7 +20,7 @@ export default function Home() {
           reviewed Khmer branch.
         </p>
       </section>
-      <div className="card create-card">
+      <div className="card">
         <CreateProjectForm demoPath={demoPath} />
       </div>
       <h2>Projects</h2>
