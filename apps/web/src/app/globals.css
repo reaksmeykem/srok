@@ -123,34 +123,61 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 
 .pipeline {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
-  gap: 10px;
-  margin-bottom: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  margin: 0 0 22px;
+  padding: 0;
+  list-style: none;
 }
-.pipe-step { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.pipe-bar {
-  height: 4px;
-  border-radius: var(--radius);
-  background: #e6e6eb;
-}
-.pipe-step.done .pipe-bar { background: var(--accent); }
-.pipe-step.current .pipe-bar { background: linear-gradient(90deg, var(--accent) 0 55%, #e6e6eb 55% 100%); }
-.pipe-label {
+.pipe-step {
+  position: relative;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 500;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding-right: 16px;
+}
+.pipe-step::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 28px;
+  right: 6px;
+  height: 1px;
+  background: var(--border-strong);
+  opacity: 0.55;
+}
+.pipe-step:last-child::before { display: none; }
+.pipe-step.done::before { background: var(--accent); opacity: 0.35; }
+.pipe-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-bottom: 6px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pipe-step.done .pipe-marker { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pipe-step.current .pipe-marker { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.pipe-label {
+  font-size: 12.5px;
+  font-weight: 600;
   color: var(--muted);
   min-width: 0;
 }
 .pipe-step.done .pipe-label { color: var(--text); }
 .pipe-step.current .pipe-label { color: var(--accent); }
 .pipe-note {
-  font-size: 11px;
-  font-weight: 400;
+  font-size: 11.5px;
   color: var(--muted);
+  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

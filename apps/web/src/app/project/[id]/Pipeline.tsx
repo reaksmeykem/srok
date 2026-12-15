@@ -1,4 +1,5 @@
 import type { Project } from "@srok/core";
+import { IconCheck } from "../../icons";
 
 type State = "done" | "current" | "todo";
 
@@ -50,16 +51,16 @@ export default function Pipeline({
   }
 
   return (
-    <div className="pipeline">
-      {stages.map((s) => (
-        <div className={`pipe-step ${s.state}`} key={s.label}>
-          <div className="pipe-bar" />
-          <div className="pipe-label">
-            {s.label}
-            <span className="pipe-note">{s.note}</span>
-          </div>
-        </div>
+    <ol className="pipeline">
+      {stages.map((s, i) => (
+        <li className={`pipe-step ${s.state}`} key={s.label}>
+          <span className="pipe-marker" aria-hidden="true">
+            {s.state === "done" ? <IconCheck /> : i + 1}
+          </span>
+          <span className="pipe-label">{s.label}</span>
+          <span className="pipe-note">{s.note}</span>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
