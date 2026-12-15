@@ -3,6 +3,7 @@
 import type { TranslationItem } from "@srok/core";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import InlineEdit from "../../InlineEdit";
 import { IconCheck } from "../../icons";
 
 type Filter = "all" | "flagged" | "missing";
@@ -61,63 +62,69 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
         </div>
         {error && <span className="small" style={{ color: "var(--error)" }}>{error}</span>}
       </div>
-      <table>
+      <table className="strings">
         <thead>
           <tr>
-            <th style={{ width: "22%" }}>Key</th>
-            <th style={{ width: "26%" }}>English</th>
-            <th style={{ width: "36%" }}>Khmer</th>
-            <th style={{ width: "16%" }}>Status</th>
+            <th style={{ width: "26%" }}>Key</th>
+            <th style={{ width: "28%" }}>English</th>
+            <th style={{ width: "38%" }}>Khmer</th>
+            <th className="status-col">Approved</th>
           </tr>
         </thead>
         <tbody>
           {visible.map((row) => (
             <tr key={row.key}>
-              <td className="mono">
-                {row.key}
+              <td>
+                <div className="mono key-name">{row.key}</div>
                 {row.model && (
-                  <div className="muted small" title={row.model}>
+                  <div className="muted small meta" title={row.model}>
                     {row.model.split("/").pop()} · {Math.round((row.latencyMs ?? 0) / 100) / 10}s
                   </div>
                 )}
               </td>
-              <td>{row.source}</td>
+              <td className="source-cell">{row.source}</td>
               <td>
-                <textarea
-                  className="khmer"
-                  defaultValue={row.translation}
-                  disabled={busyKey === row.key}
-                  onBlur={(e) => {
-                    const value = e.target.value;
-                    if (value !== row.translation) void save(row.key, { translation: value });
-                  }}
+                <InlineEdit
+                  khmer
+                  multiline
+                  value={row.translation}
+                  placeholder="Click to add Khmer…"
+                  label={`Khmer for ${row.key}`}
+                  onSave={(value) => save(row.key, { translation: value })}
                 />
                 {row.qa.length > 0 && (
                   <ul className="flags">
                     {row.qa.map((f, i) => (
-                      <li key={i} className={f.severity === "error" ? "" : ""} style={f.severity === "error" ? { color: "var(--error)" } : undefined}>
+                      <li key={i} style={f.severity === "error" ? { color: "var(--error)" } : undefined}>
                         {f.message}
                       </li>
                     ))}
                   </ul>
                 )}
               </td>
-              <td>
+              <td className="status-col">
                 {row.status === "approved" ? (
-                  <span className="badge ok">approved</span>
-                ) : row.translation ? (
-                  <button disabled={busyKey === row.key} onClick={() => save(row.key, { approve: true })}>
+                  <span className="state ok" title="Approved" aria-label="Approved">
                     <IconCheck />
-                    Approve
+                  </span>
+                ) : row.translation ? (
+                  <button
+                    className="state-btn"
+                    disabled={busyKey === row.key}
+                    title="Approve"
+                    aria-label={`Approve ${row.key}`}
+                    onClick={() => save(row.key, { approve: true })}
+                  >
+                    <IconCheck />
                   </button>
                 ) : (
-                  <span className="badge neutral">missing</span>
+                  <span className="state none" title="Missing translation" aria-label="Missing translation">—</span>
                 )}
               </td>
             </tr>
           ))}
           {visible.length === 0 && (
-            <tr><td colSpan={4} className="muted" style={{ textAlign: "center", padding: 24 }}>Nothing here.</td></tr>
+            <tr><td colSpan={4} className="muted" style={{ textAlign: "center", padding: 28 }}>Nothing here.</td></tr>
           )}
         </tbody>
       </table>

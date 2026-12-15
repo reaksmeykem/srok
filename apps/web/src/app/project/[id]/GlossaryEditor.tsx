@@ -3,6 +3,7 @@
 import type { Glossary, GlossaryEntry } from "@srok/core";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import InlineEdit from "../../InlineEdit";
 import { IconCheck, IconPlus, IconTrash } from "../../icons";
 
 export default function GlossaryEditor({ projectId, glossary }: { projectId: string; glossary: Glossary }) {
@@ -38,35 +39,62 @@ export default function GlossaryEditor({ projectId, glossary }: { projectId: str
 
   return (
     <div className="card">
-      <div className="row" style={{ marginBottom: 12 }}>
-        <span className="small muted">Tone</span>
-        <input type="text" className="wide" style={{ flex: 1 }} value={tone} onChange={(e) => setTone(e.target.value)} />
+      <div className="field">
+        <label className="small muted" htmlFor="glossary-tone">Tone</label>
+        <input
+          id="glossary-tone"
+          type="text"
+          className="wide"
+          value={tone}
+          placeholder="Friendly and warm, formal on checkout"
+          onChange={(e) => setTone(e.target.value)}
+        />
       </div>
+
+      <div className="glossary-head">
+        <span>Term</span>
+        <span>Khmer</span>
+        <span>Keep as-is</span>
+        <span />
+      </div>
+
       {entries.map((entry, i) => (
         <div className="glossary-row" key={i}>
-          <input type="text" value={entry.term} placeholder="term" onChange={(e) => update(i, { term: e.target.value })} />
-          <input
-            type="text"
-            className="khmer"
-            value={entry.translation}
-            placeholder="ខ្មមែរ"
-            onChange={(e) => update(i, { translation: e.target.value })}
+          <InlineEdit
+            value={entry.term}
+            placeholder="Add term…"
+            label={`Term ${i + 1}`}
+            onSave={(next) => update(i, { term: next })}
           />
-          <label className="small muted" style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <InlineEdit
+            khmer
+            value={entry.translation}
+            placeholder="Add Khmer…"
+            label={`Khmer for ${entry.term || `term ${i + 1}`}`}
+            onSave={(next) => update(i, { translation: next })}
+          />
+          <label className="check">
             <input
               type="checkbox"
               checked={!!entry.doNotTranslate}
               onChange={(e) => update(i, { doNotTranslate: e.target.checked })}
             />
-            keep as-is
+            <span className="small muted">do not translate</span>
           </label>
-          <button onClick={() => setEntries((prev) => prev.filter((_, idx) => idx !== i))}>
+          <button
+            className="row-remove"
+            title="Remove term"
+            aria-label={`Remove ${entry.term || "term"}`}
+            onClick={() => setEntries((prev) => prev.filter((_, idx) => idx !== i))}
+          >
             <IconTrash />
-            Remove
           </button>
         </div>
       ))}
-      <div className="row" style={{ marginTop: 10 }}>
+
+      {entries.length === 0 && <p className="muted small glossary-empty">No terms yet — add one to keep brand names and phrasing consistent.</p>}
+
+      <div className="glossary-foot">
         <button onClick={() => setEntries((prev) => [...prev, { term: "", translation: "" }])}>
           <IconPlus />
           Add term
