@@ -1,5 +1,6 @@
 import { getProject, missingKeys } from "@srok/core";
 import { notFound } from "next/navigation";
+import { IconAlert, IconCheck, IconCode, IconList, IconTranslate } from "../../icons";
 import ActionsBar from "./ActionsBar";
 import GlossaryEditor from "./GlossaryEditor";
 import Pipeline from "./Pipeline";
@@ -55,11 +56,26 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
 
       <div className="card">
         <div className="tiles">
-          <div className="tile"><div className="n">{keys.length}</div><div className="l">keys</div></div>
-          <div className="tile"><div className="n">{translated}</div><div className="l">translated</div></div>
-          <div className="tile"><div className="n">{approved}</div><div className="l">approved</div></div>
-          <div className="tile"><div className="n">{flagged}</div><div className="l">flagged</div></div>
-          <div className="tile"><div className="n">{project.scan?.hardcoded.length ?? 0}</div><div className="l">hardcoded strings</div></div>
+          <div className="tile">
+            <div className="tile-head"><IconList /><span>keys</span></div>
+            <div className="n">{keys.length}</div>
+          </div>
+          <div className="tile accent">
+            <div className="tile-head"><IconTranslate /><span>translated</span></div>
+            <div className="n">{translated}</div>
+          </div>
+          <div className="tile ok">
+            <div className="tile-head"><IconCheck /><span>approved</span></div>
+            <div className="n">{approved}</div>
+          </div>
+          <div className="tile warn">
+            <div className="tile-head"><IconAlert /><span>flagged</span></div>
+            <div className="n">{flagged}</div>
+          </div>
+          <div className="tile">
+            <div className="tile-head"><IconCode /><span>hardcoded strings</span></div>
+            <div className="n">{project.scan?.hardcoded.length ?? 0}</div>
+          </div>
         </div>
         <div className="toolbar">
           <ActionsBar
