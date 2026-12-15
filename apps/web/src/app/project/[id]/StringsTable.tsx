@@ -54,9 +54,9 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
       <table>
         <thead>
           <tr>
-            <th style={{ width: "26%" }}>Key</th>
+            <th style={{ width: "22%" }}>Key</th>
             <th style={{ width: "26%" }}>English</th>
-            <th style={{ width: "32%" }}>Khmer</th>
+            <th style={{ width: "36%" }}>Khmer</th>
             <th style={{ width: "16%" }}>Status</th>
           </tr>
         </thead>
@@ -65,7 +65,11 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
             <tr key={row.key}>
               <td className="mono">
                 {row.key}
-                {row.model && <div className="muted small">{row.model} · {row.latencyMs ?? 0}ms</div>}
+                {row.model && (
+                  <div className="muted small" title={row.model}>
+                    {row.model.split("/").pop()} · {Math.round((row.latencyMs ?? 0) / 100) / 10}s
+                  </div>
+                )}
               </td>
               <td>{row.source}</td>
               <td>

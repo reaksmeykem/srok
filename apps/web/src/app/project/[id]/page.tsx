@@ -46,14 +46,14 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="card">
-        <div className="spread">
-          <div className="stats">
-            <div className="stat"><div className="n">{keys.length}</div><div className="l">keys</div></div>
-            <div className="stat"><div className="n">{translated}</div><div className="l">translated</div></div>
-            <div className="stat"><div className="n">{approved}</div><div className="l">approved</div></div>
-            <div className="stat"><div className="n">{flagged}</div><div className="l">flagged</div></div>
-            <div className="stat"><div className="n">{project.scan?.hardcoded.length ?? 0}</div><div className="l">hardcoded strings</div></div>
-          </div>
+        <div className="tiles">
+          <div className="tile"><div className="n">{keys.length}</div><div className="l">keys</div></div>
+          <div className="tile"><div className="n">{translated}</div><div className="l">translated</div></div>
+          <div className="tile"><div className="n">{approved}</div><div className="l">approved</div></div>
+          <div className="tile"><div className="n">{flagged}</div><div className="l">flagged</div></div>
+          <div className="tile"><div className="n">{project.scan?.hardcoded.length ?? 0}</div><div className="l">hardcoded strings</div></div>
+        </div>
+        <div className="toolbar">
           <ActionsBar
             projectId={project.id}
             remaining={missing.length}

@@ -25,6 +25,8 @@ export async function POST(req: Request) {
     let name: string;
     if (body.demo) {
       projectPath = prepareDemoProject(path.join(repoRoot(), "fixtures", "demo-shop"));
+      const existing = listProjects().find((p) => p.path === projectPath);
+      if (existing) return Response.json({ project: existing });
       name = "Borey Coffee (demo)";
     } else {
       if (!body.path || typeof body.path !== "string") throw new Error("path is required");
