@@ -1,6 +1,6 @@
 import { getProject, missingKeys } from "@srok/core";
 import { notFound } from "next/navigation";
-import { IconAlert, IconCheck, IconCode, IconList, IconTranslate } from "../../icons";
+import { IconAlert, IconBranch, IconCheck, IconCode, IconList, IconTranslate } from "../../icons";
 import ActionsBar from "./ActionsBar";
 import GlossaryEditor from "./GlossaryEditor";
 import Pipeline from "./Pipeline";
@@ -36,16 +36,29 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   return (
     <>
       <div className="spread">
-        <div style={{ minWidth: 0 }}>
-          <h1>{project.name}</h1>
-          <div className="row" style={{ gap: 8, marginTop: 6 }}>
-            <span className="sub mono" style={{ margin: 0 }}>{project.path}</span>
-            {project.scan && <span className="badge neutral">{project.scan.framework}</span>}
-            {project.scan?.localeFile && <span className="badge neutral">{project.scan.localeFile}</span>}
-            {project.exportedBranch && <span className="badge ok">{project.exportedBranch}</span>}
-          </div>
-        </div>
+        <h1 style={{ margin: 0 }}>{project.name}</h1>
         <ActionsBar projectId={project.id} remaining={missing.length} hasTranslations={translated > 0} />
+      </div>
+      <div className="proj-meta">
+        <span className="proj-meta-path mono" title={project.path}>{project.path}</span>
+        {project.scan && (
+          <>
+            <span className="proj-meta-sep" />
+            <span className="proj-meta-tag">{project.scan.framework}</span>
+          </>
+        )}
+        {project.scan?.localeFile && (
+          <>
+            <span className="proj-meta-sep" />
+            <span className="proj-meta-tag mono">{project.scan.localeFile}</span>
+          </>
+        )}
+        {project.exportedBranch && (
+          <>
+            <span className="proj-meta-sep" />
+            <span className="proj-meta-tag proj-meta-branch"><IconBranch />{project.exportedBranch}</span>
+          </>
+        )}
       </div>
 
       <Pipeline
@@ -85,7 +98,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         </div>
       </div>
 
-      <h2>Strings</h2>
       <StringsTable projectId={project.id} items={items} />
 
       <h2>Glossary</h2>

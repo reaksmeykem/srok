@@ -44,8 +44,9 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
   }
 
   return (
-    <div className="card" style={{ padding: 0 }}>
-      <div className="row" style={{ padding: "12px 16px", borderBottom: "1px solid var(--border)" }}>
+    <>
+      <div className="h2row">
+        <h2>Strings</h2>
         <div className="segmented">
           {(["all", "flagged", "missing"] as Filter[]).map((f) => (
             <button key={f} className={filter === f ? "active" : ""} onClick={() => setFilter(f)}>
@@ -60,8 +61,11 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
             </button>
           ))}
         </div>
-        {error && <span className="small" style={{ color: "var(--error)" }}>{error}</span>}
       </div>
+      {error && (
+        <div className="small" style={{ color: "var(--error)", margin: "-6px 0 10px" }}>{error}</div>
+      )}
+      <div className="card" style={{ padding: 0 }}>
       <table className="strings">
         <thead>
           <tr>
@@ -128,6 +132,7 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
           )}
         </tbody>
       </table>
-    </div>
+      </div>
+    </>
   );
 }
