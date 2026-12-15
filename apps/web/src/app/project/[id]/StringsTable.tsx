@@ -4,7 +4,7 @@ import type { TranslationItem } from "@srok/core";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import InlineEdit from "../../InlineEdit";
-import { IconCheck } from "../../icons";
+import { IconAlert, IconCheck, IconList, IconPlus } from "../../icons";
 
 type Filter = "all" | "flagged" | "missing";
 
@@ -58,6 +58,7 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
         <div className="segmented">
           {(["all", "flagged", "missing"] as Filter[]).map((f) => (
             <button key={f} className={filter === f ? "active" : ""} onClick={() => setFilter(f)}>
+              {f === "all" ? <IconList /> : f === "flagged" ? <IconAlert /> : <IconPlus />}
               {f}{" "}
               <span className="muted">
                 {f === "all"
@@ -77,9 +78,10 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
       <table className="strings">
         <thead>
           <tr>
-            <th style={{ width: "26%" }}>Key</th>
-            <th style={{ width: "28%" }}>English</th>
-            <th style={{ width: "38%" }}>Khmer</th>
+            <th style={{ width: "25%" }}>Key</th>
+            <th style={{ width: "27%" }}>English</th>
+            <th style={{ width: "34%" }}>Khmer</th>
+            <th className="time-col">Time</th>
             <th className="status-col">Status</th>
           </tr>
         </thead>
@@ -88,11 +90,6 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
             <tr key={row.key}>
               <td>
                 <span className="key-chip mono">{row.key}</span>
-                {row.translation && row.latencyMs ? (
-                  <span className="muted small" style={{ marginLeft: 8 }}>
-                    {Math.round(row.latencyMs / 100) / 10}s
-                  </span>
-                ) : null}
               </td>
               <td className="source-cell">{row.source}</td>
               <td>
@@ -113,6 +110,9 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
                     ))}
                   </ul>
                 )}
+              </td>
+              <td className="time-col">
+                {row.translation && row.latencyMs ? `${Math.round(row.latencyMs / 100) / 10}s` : "—"}
               </td>
               <td className="status-col">
                 {row.status === "approved" ? (
@@ -136,7 +136,7 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
             </tr>
           ))}
           {visible.length === 0 && (
-            <tr><td colSpan={4} className="muted" style={{ textAlign: "center", padding: 28 }}>Nothing here.</td></tr>
+            <tr><td colSpan={5} className="muted" style={{ textAlign: "center", padding: 28 }}>Nothing here.</td></tr>
           )}
         </tbody>
       </table>

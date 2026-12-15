@@ -215,14 +215,19 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
   border-radius: var(--radius);
 }
 .segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   border: none;
   background: transparent;
   border-radius: calc(var(--radius) - 3px);
-  padding: 0 14px;
+  padding: 0 12px;
   height: 32px;
   font-size: 13px;
   color: var(--muted);
 }
+.segmented button svg { width: 14px; height: 14px; opacity: 0.8; }
+.segmented button.active svg { opacity: 1; }
 .segmented button:hover { background: transparent; color: var(--text); }
 .segmented button.active {
   background: var(--panel);
@@ -438,6 +443,13 @@ button.cell-display.khmer { font-family: var(--khmer); line-height: 1.55; }
 .strings .source-cell { color: var(--text); font-size: 14px; line-height: 1.45; }
 
 .status-col { width: 72px; text-align: right; }
+.time-col {
+  width: 64px;
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
 .state, .state-btn {
   display: inline-flex;
   align-items: center;
