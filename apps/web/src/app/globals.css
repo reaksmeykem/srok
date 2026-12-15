@@ -363,9 +363,9 @@ th {
   letter-spacing: 0.06em;
 }
 thead th {
-  background: var(--bg);
-  padding-top: 9px;
-  padding-bottom: 9px;
+  background: var(--panel);
+  padding-top: 11px;
+  padding-bottom: 11px;
   border-bottom: 1px solid var(--border);
 }
 tbody tr:last-child td { border-bottom: none; }
@@ -504,8 +504,8 @@ td { overflow-wrap: break-word; }
   align-items: center;
 }
 .glossary-head {
-  padding: 9px 16px;
-  background: var(--bg);
+  padding: 11px 16px;
+  background: var(--panel);
   border-bottom: 1px solid var(--border);
   font-size: 11px;
   font-weight: 600;
