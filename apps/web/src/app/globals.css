@@ -205,23 +205,20 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
   gap: 12px;
 }
 .tile {
+  position: relative;
   background: var(--bg);
   border-radius: var(--radius);
   padding: 14px 16px;
 }
-.tile-head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
+.tile-icon {
+  position: absolute;
+  top: 13px;
+  right: 13px;
   color: var(--muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
-.tile.accent .tile-head svg { color: var(--accent); }
-.tile.ok .tile-head svg { color: var(--ok); }
-.tile.warn .tile-head svg { color: var(--warn); }
+.tile.accent .tile-icon { color: var(--accent); }
+.tile.ok .tile-icon { color: var(--ok); }
+.tile.warn .tile-icon { color: var(--warn); }
 .tile .n { margin-top: 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .tile .l { font-size: 12px; color: var(--muted); }
 .toolbar { display: flex; justify-content: flex-end; margin-top: 18px; }
