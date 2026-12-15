@@ -14,7 +14,6 @@
   --error: #d70015;
   --khmer: "Noto Sans Khmer", "Khmer OS Battambang", system-ui, sans-serif;
   --radius: 14px;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 3px 10px rgba(0, 0, 0, 0.04);
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 }
 
@@ -48,6 +47,9 @@ body {
   backdrop-filter: saturate(180%) blur(20px);
 }
 .topbar-right a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--text);
   font-size: 12px;
   text-decoration: none;
@@ -111,7 +113,6 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
   padding: 24px;
   margin-bottom: 20px;
   overflow: hidden;
@@ -175,12 +176,9 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 .segmented button:hover { background: transparent; color: var(--text); }
 .segmented button.active {
   background: var(--panel);
+  border: 1px solid var(--border);
   color: var(--text);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
-
-.with-icon { display: inline-flex; align-items: center; gap: 6px; }
-.with-icon svg { flex: none; }
 
 .tiles {
   display: grid;
@@ -205,17 +203,13 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  box-shadow: var(--shadow);
   padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  transition: border-color 0.18s var(--ease);
 }
-.project-card:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 6px 16px rgba(0, 0, 0, 0.06);
-}
+.project-card:hover { border-color: var(--border-strong); }
 .project-name {
   font-size: 17px;
   font-weight: 600;
@@ -283,13 +277,12 @@ input[type="text"], textarea, select {
   padding: 9px 12px;
   font-size: 14px;
   font-family: inherit;
-  transition: border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  transition: border-color 0.18s var(--ease);
 }
 input[type="text"], select { height: 38px; padding: 0 12px; }
 input[type="text"]:focus, textarea:focus, select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 input[type="checkbox"] { accent-color: var(--accent); }
 input.wide, textarea.wide { width: 100%; }

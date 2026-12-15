@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { IconPlus, IconSparkle } from "./icons";
 
 export default function CreateProjectForm({ demoPath }: { demoPath: string }) {
   const router = useRouter();
@@ -47,9 +48,11 @@ export default function CreateProjectForm({ demoPath }: { demoPath: string }) {
           style={{ flex: 1, minWidth: 320 }}
         />
         <button className="primary" disabled={busy || !path.trim()} onClick={() => create(false)}>
+          <IconPlus />
           {busy ? "Scanning…" : "Add project"}
         </button>
         <button disabled={busy} onClick={() => create(true)}>
+          <IconSparkle />
           Try the demo shop
         </button>
       </div>

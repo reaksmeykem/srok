@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { IconArrowRight, IconTrash } from "./icons";
 
 interface Row {
   id: string;
@@ -54,9 +55,11 @@ export default function ProjectList({ projects }: { projects: Row[] }) {
                   onClick={() => remove(p.id)}
                   title="Remove from Srok — files on disk are untouched"
                 >
+                  <IconTrash />
                   Remove
                 </button>
                 <Link className="btn" href={`/project/${p.id}`}>
+                  <IconArrowRight />
                   Open
                 </Link>
               </div>

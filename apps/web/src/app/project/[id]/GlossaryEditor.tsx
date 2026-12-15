@@ -3,6 +3,7 @@
 import type { Glossary, GlossaryEntry } from "@srok/core";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { IconCheck, IconPlus, IconTrash } from "../../icons";
 
 export default function GlossaryEditor({ projectId, glossary }: { projectId: string; glossary: Glossary }) {
   const router = useRouter();
@@ -59,12 +60,21 @@ export default function GlossaryEditor({ projectId, glossary }: { projectId: str
             />
             keep as-is
           </label>
-          <button onClick={() => setEntries((prev) => prev.filter((_, idx) => idx !== i))}>Remove</button>
+          <button onClick={() => setEntries((prev) => prev.filter((_, idx) => idx !== i))}>
+            <IconTrash />
+            Remove
+          </button>
         </div>
       ))}
       <div className="row" style={{ marginTop: 10 }}>
-        <button onClick={() => setEntries((prev) => [...prev, { term: "", translation: "" }])}>Add term</button>
-        <button className="primary" disabled={busy} onClick={save}>{busy ? "Saving…" : "Save glossary"}</button>
+        <button onClick={() => setEntries((prev) => [...prev, { term: "", translation: "" }])}>
+          <IconPlus />
+          Add term
+        </button>
+        <button className="primary" disabled={busy} onClick={save}>
+          <IconCheck />
+          {busy ? "Saving…" : "Save glossary"}
+        </button>
         {status && <span className="small muted">{status}</span>}
       </div>
     </div>

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { IconBranch, IconFileCheck, IconRefresh, IconTranslate } from "../../icons";
 
 export default function ActionsBar({
   projectId,
@@ -35,43 +36,24 @@ export default function ActionsBar({
   return (
     <div style={{ textAlign: "right" }}>
       <div className="row" style={{ justifyContent: "flex-end" }}>
-        <button className="with-icon" disabled={busy !== null} onClick={() => run("scan", "Scanning")}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M21 12a9 9 0 1 1-2.6-6.4" />
-            <path d="M21 4v5h-5" />
-          </svg>
+        <button disabled={busy !== null} onClick={() => run("scan", "Scanning")}>
+          <IconRefresh />
           Rescan
         </button>
         <button
-          className="primary with-icon"
+          className="primary"
           disabled={busy !== null || remaining === 0}
           onClick={() => run("translate", `Translating ${remaining} strings`)}
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 5h8" />
-            <path d="M8 5c0 4.5-2.2 7.6-5 9" />
-            <path d="M5.5 9.5c1.2 2.4 3.2 4.2 5.5 5" />
-            <path d="M13 20l4-9 4 9" />
-            <path d="M14.6 17h4.8" />
-          </svg>
+          <IconTranslate />
           {busy === "translate" ? "Translating…" : remaining > 0 ? `Translate ${remaining}` : "Translated"}
         </button>
-        <button className="with-icon" disabled={busy !== null || !hasTranslations} onClick={() => run("apply", "Writing km.json")}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-            <path d="M14 3v5h5" />
-            <path d="M9 14l2 2 4-4" />
-          </svg>
+        <button disabled={busy !== null || !hasTranslations} onClick={() => run("apply", "Writing km.json")}>
+          <IconFileCheck />
           Apply
         </button>
-        <button className="with-icon" disabled={busy !== null || !hasTranslations} onClick={() => run("export", "Exporting branch")}>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="6" cy="6" r="2.2" />
-            <circle cx="6" cy="18" r="2.2" />
-            <circle cx="18" cy="12" r="2.2" />
-            <path d="M6 8.2v7.6" />
-            <path d="M8.2 6h3.3a4 4 0 0 1 4 4v.3" />
-          </svg>
+        <button disabled={busy !== null || !hasTranslations} onClick={() => run("export", "Exporting branch")}>
+          <IconBranch />
           Export branch
         </button>
       </div>

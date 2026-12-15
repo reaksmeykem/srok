@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
+import { IconGithub } from "./icons";
 
 export const metadata: Metadata = {
   title: "Srok — Khmer localizer",
@@ -24,7 +25,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             ស្រុក <span>Srok</span>
           </a>
           <nav className="topbar-right">
-            <a href="https://github.com/reaksmeykem/srok" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://github.com/reaksmeykem/srok" target="_blank" rel="noreferrer">
+              <IconGithub />
+              GitHub
+            </a>
           </nav>
         </header>
         <main className="container">{children}</main>

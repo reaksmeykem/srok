@@ -3,6 +3,7 @@
 import type { TranslationItem } from "@srok/core";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { IconCheck } from "../../icons";
 
 type Filter = "all" | "flagged" | "missing";
 
@@ -106,6 +107,7 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
                   <span className="badge ok">approved</span>
                 ) : row.translation ? (
                   <button disabled={busyKey === row.key} onClick={() => save(row.key, { approve: true })}>
+                    <IconCheck />
                     Approve
                   </button>
                 ) : (
