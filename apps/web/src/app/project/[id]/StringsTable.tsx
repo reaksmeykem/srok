@@ -44,11 +44,20 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
   return (
     <div className="card" style={{ padding: 0 }}>
       <div className="row" style={{ padding: "12px 14px", borderBottom: "1px solid var(--border)" }}>
-        {(["all", "flagged", "missing"] as Filter[]).map((f) => (
-          <button key={f} className={`pill ${filter === f ? "active" : ""}`} onClick={() => setFilter(f)}>
-            {f} ({f === "all" ? rows.length : f === "flagged" ? rows.filter((r) => r.qa.some((x) => x.severity !== "info")).length : rows.filter((r) => !r.translation).length})
-          </button>
-        ))}
+        <div className="segmented">
+          {(["all", "flagged", "missing"] as Filter[]).map((f) => (
+            <button key={f} className={filter === f ? "active" : ""} onClick={() => setFilter(f)}>
+              {f}{" "}
+              <span className="muted">
+                {f === "all"
+                  ? rows.length
+                  : f === "flagged"
+                    ? rows.filter((r) => r.qa.some((x) => x.severity !== "info")).length
+                    : rows.filter((r) => !r.translation).length}
+              </span>
+            </button>
+          ))}
+        </div>
         {error && <span className="small" style={{ color: "var(--error)" }}>{error}</span>}
       </div>
       <table>

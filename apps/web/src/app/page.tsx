@@ -11,6 +11,7 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <div className="eyebrow">Fireworks Ultra-fast Buildathon</div>
         <h1>
           Localize your app into <span className="khmer">ខ្មែរ</span>.
         </h1>

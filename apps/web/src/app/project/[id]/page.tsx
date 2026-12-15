@@ -2,6 +2,7 @@ import { getProject, missingKeys } from "@srok/core";
 import { notFound } from "next/navigation";
 import ActionsBar from "./ActionsBar";
 import GlossaryEditor from "./GlossaryEditor";
+import Pipeline from "./Pipeline";
 import ReceiptsPanel from "./ReceiptsPanel";
 import StringsTable from "./StringsTable";
 
@@ -46,6 +47,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
       </div>
 
       <div className="card">
+        <Pipeline
+          project={project}
+          total={keys.length}
+          translated={translated}
+          approved={approved}
+          flagged={flagged}
+        />
         <div className="tiles">
           <div className="tile"><div className="n">{keys.length}</div><div className="l">keys</div></div>
           <div className="tile"><div className="n">{translated}</div><div className="l">translated</div></div>
