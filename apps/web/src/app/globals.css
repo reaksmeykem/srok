@@ -122,34 +122,35 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 .spread { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
 
 .pipeline {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
   margin: 26px 0 18px;
-  padding: 0 2px;
+  padding: 0;
   list-style: none;
+}
+.pipeline::before {
+  content: "";
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  right: 11px;
+  height: 1px;
+  background: var(--border-strong);
+  opacity: 0.5;
 }
 .pipe-step {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0;
   min-width: 0;
-  padding-right: 16px;
 }
-.pipe-step::before {
-  content: "";
-  position: absolute;
-  top: 11px;
-  left: 28px;
-  right: 6px;
-  height: 1px;
-  background: var(--border-strong);
-  opacity: 0.55;
-}
-.pipe-step:last-child::before { display: none; }
-.pipe-step.done::before { background: var(--accent); opacity: 0.35; }
+.pipe-step:last-child { align-items: flex-end; }
 .pipe-marker {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -165,7 +166,7 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
   font-variant-numeric: tabular-nums;
 }
 .pipe-step.done .pipe-marker { background: var(--accent); border-color: var(--accent); color: #fff; }
-.pipe-step.current .pipe-marker { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.pipe-step.current .pipe-marker { border-color: var(--accent); background: #ebf3fd; color: var(--accent); }
 .pipe-label {
   font-size: 12.5px;
   font-weight: 600;
@@ -206,14 +207,16 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 }
 .tile {
   position: relative;
-  background: var(--panel);
+  background: var(--bg);
   border-radius: var(--radius);
   padding: 14px 16px;
 }
 .tile-icon {
   position: absolute;
-  top: 13px;
-  right: 13px;
+  top: 12px;
+  right: 12px;
+  width: 18px;
+  height: 18px;
   color: var(--muted);
 }
 .tile.accent .tile-icon { color: var(--accent); }
@@ -222,7 +225,13 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 .tile .n { margin-top: 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .tile .l { font-size: 12px; color: var(--muted); }
 .toolbar { display: flex; justify-content: flex-end; margin-top: 16px; }
-.summary { margin-bottom: 26px; }
+.summary {
+  margin-bottom: 26px;
+  padding: 20px;
+  background: var(--panel);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.06);
+}
 
 .project-grid {
   display: grid;
