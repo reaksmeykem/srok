@@ -422,6 +422,10 @@ button.cell-display.khmer { font-family: var(--khmer); line-height: 1.55; }
 .key-chip {
   display: inline-block;
   max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
   padding: 2px 8px;
   border: 1px solid var(--border);
   border-radius: 8px;
