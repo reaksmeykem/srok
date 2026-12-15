@@ -339,7 +339,7 @@ button.cell-display {
   padding: 6px 10px;
   border: 1px solid transparent;
   border-radius: var(--radius);
-  background: var(--bg);
+  background: transparent;
   color: var(--text);
   font-family: inherit;
   font-size: 14px;
