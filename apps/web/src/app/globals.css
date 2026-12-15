@@ -218,8 +218,8 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: none;
-  background: transparent;
+  border: 1px solid var(--border);
+  background: var(--panel);
   border-radius: calc(var(--radius) - 3px);
   padding: 0 12px;
   height: 32px;
@@ -227,13 +227,15 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
   color: var(--muted);
 }
 .segmented button svg { width: 14px; height: 14px; opacity: 0.8; }
-.segmented button.active svg { opacity: 1; }
-.segmented button:hover { background: transparent; color: var(--text); }
+.segmented button:hover { color: var(--text); border-color: var(--border-strong); }
 .segmented button.active {
-  background: var(--panel);
-  border: 1px solid var(--border);
-  color: var(--text);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 500;
 }
+.segmented button.active svg { opacity: 1; }
+.segmented button.active .muted { color: rgba(255, 255, 255, 0.75); }
 
 .tiles {
   display: grid;
