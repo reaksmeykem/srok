@@ -1,0 +1,31 @@
+{
+  "project": "Borey Coffee (demo)",
+  "id": "mxo49z7j-pcno",
+  "startedAt": "2026-12-15T03:02:44.457Z",
+  "finishedAt": "2026-12-15T03:03:19.423Z",
+  "modelRequested": "accounts/fireworks/models/glm-5p3",
+  "batches": [
+    {
+      "model": "accounts/fireworks/models/glm-5p3",
+      "latencyMs": 20800,
+      "promptTokens": 478,
+      "completionTokens": 2833,
+      "strings": 20,
+      "ok": true
+    },
+    {
+      "model": "accounts/fireworks/models/glm-5p3",
+      "latencyMs": 14165,
+      "promptTokens": 409,
+      "completionTokens": 1892,
+      "strings": 13,
+      "ok": true
+    }
+  ],
+  "totals": {
+    "strings": 33,
+    "promptTokens": 887,
+    "completionTokens": 4725,
+    "latencyMs": 34965
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "project": "Borey Coffee (smoke)",
+  "id": "mxo48c2y-ukcs",
+  "startedAt": "2026-12-15T03:01:30.022Z",
+  "finishedAt": "2026-12-15T03:02:02.794Z",
+  "modelRequested": "accounts/fireworks/models/glm-5p3",
+  "batches": [
+    {
+      "model": "accounts/fireworks/models/glm-5p3",
+      "latencyMs": 18502,
+      "promptTokens": 478,
+      "completionTokens": 2561,
+      "strings": 20,
+      "ok": true
+    },
+    {
+      "model": "accounts/fireworks/models/glm-5p3",
+      "latencyMs": 14269,
+      "promptTokens": 409,
+      "completionTokens": 1940,
+      "strings": 13,
+      "ok": true
+    }
+  ],
+  "totals": {
+    "strings": 33,
+    "promptTokens": 887,
+    "completionTokens": 4501,
+    "latencyMs": 32771
+  }
+}
