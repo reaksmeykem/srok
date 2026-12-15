@@ -50,7 +50,6 @@ export default function ProjectList({ projects }: { projects: Row[] }) {
               </span>
               <div className="row">
                 <button
-                  className="link-quiet"
                   disabled={removing === p.id}
                   onClick={() => remove(p.id)}
                   title="Remove from Srok — files on disk are untouched"

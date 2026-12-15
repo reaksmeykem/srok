@@ -105,7 +105,7 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
                 {row.status === "approved" ? (
                   <span className="badge ok">approved</span>
                 ) : row.translation ? (
-                  <button className="pill" disabled={busyKey === row.key} onClick={() => save(row.key, { approve: true })}>
+                  <button disabled={busyKey === row.key} onClick={() => save(row.key, { approve: true })}>
                     Approve
                   </button>
                 ) : (
