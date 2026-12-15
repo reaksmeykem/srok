@@ -23,6 +23,11 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
     return rows;
   }, [rows, filter]);
 
+  const model = useMemo(() => {
+    const used = [...new Set(rows.map((r) => r.model).filter((m): m is string => !!m))];
+    return used.length === 1 ? used[0].split("/").pop() : null;
+  }, [rows]);
+
   async function save(key: string, patch: { translation?: string; approve?: boolean }) {
     setBusyKey(key);
     setError("");
@@ -46,7 +51,10 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
   return (
     <>
       <div className="h2row">
-        <h2>Strings</h2>
+        <div>
+          <h2>Strings</h2>
+          {model && <div className="muted small" style={{ marginTop: 3 }}>translated with {model}</div>}
+        </div>
         <div className="segmented">
           {(["all", "flagged", "missing"] as Filter[]).map((f) => (
             <button key={f} className={filter === f ? "active" : ""} onClick={() => setFilter(f)}>
@@ -80,11 +88,11 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
             <tr key={row.key}>
               <td>
                 <span className="key-chip mono">{row.key}</span>
-                {row.model && (
-                  <span className="muted small" style={{ marginLeft: 8 }} title={row.model}>
-                    {row.model.split("/").pop()} · {Math.round((row.latencyMs ?? 0) / 100) / 10}s
+                {row.translation && row.latencyMs ? (
+                  <span className="muted small" style={{ marginLeft: 8 }}>
+                    {Math.round(row.latencyMs / 100) / 10}s
                   </span>
-                )}
+                ) : null}
               </td>
               <td className="source-cell">{row.source}</td>
               <td>
