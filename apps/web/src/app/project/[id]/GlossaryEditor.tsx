@@ -38,7 +38,7 @@ export default function GlossaryEditor({ projectId, glossary }: { projectId: str
   }
 
   return (
-    <div className="card">
+    <div className="card glossary">
       <div className="field">
         <label className="small muted" htmlFor="glossary-tone">Tone</label>
         <input

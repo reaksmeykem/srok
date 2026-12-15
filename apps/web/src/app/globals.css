@@ -425,6 +425,13 @@ td { overflow-wrap: break-word; }
 
 .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
 
+.card.glossary { padding: 0; }
+.card.glossary > .field {
+  margin: 0;
+  padding: 18px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
 .glossary-head,
 .glossary-row {
   display: grid;
@@ -433,7 +440,8 @@ td { overflow-wrap: break-word; }
   align-items: center;
 }
 .glossary-head {
-  padding: 0 10px 8px;
+  padding: 9px 16px;
+  background: var(--panel-2);
   border-bottom: 1px solid var(--border);
   font-size: 11px;
   font-weight: 600;
@@ -441,7 +449,7 @@ td { overflow-wrap: break-word; }
   text-transform: uppercase;
   color: var(--muted);
 }
-.glossary-row { padding: 4px 10px; border-bottom: 1px solid var(--border); }
+.glossary-row { padding: 4px 16px; border-bottom: 1px solid var(--border); }
 .check { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; }
 button.row-remove {
   width: 32px;
@@ -454,12 +462,12 @@ button.row-remove {
   color: var(--muted);
 }
 button.row-remove:hover { background: rgba(215, 0, 21, 0.08); color: var(--error); }
-.glossary-empty { padding: 18px 10px; margin: 0; border-bottom: 1px solid var(--border); }
+.glossary-empty { padding: 18px 16px; margin: 0; border-bottom: 1px solid var(--border); }
 .glossary-foot {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 16px;
+  padding: 16px;
 }
 .glossary-foot .primary { margin-left: auto; }
 .glossary-foot .small { margin-left: 0; }
