@@ -45,7 +45,7 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
 
   return (
     <div className="card" style={{ padding: 0 }}>
-      <div className="row" style={{ padding: "12px 14px", borderBottom: "1px solid var(--border)" }}>
+      <div className="row" style={{ padding: "12px 16px", borderBottom: "1px solid var(--border)" }}>
         <div className="segmented">
           {(["all", "flagged", "missing"] as Filter[]).map((f) => (
             <button key={f} className={filter === f ? "active" : ""} onClick={() => setFilter(f)}>

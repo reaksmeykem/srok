@@ -433,11 +433,8 @@ td { overflow-wrap: break-word; }
   align-items: center;
 }
 .glossary-head {
-  padding: 7px 10px;
-  margin-bottom: 4px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--panel-2);
+  padding: 0 10px 8px;
+  border-bottom: 1px solid var(--border);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.06em;
