@@ -79,7 +79,12 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
           {visible.map((row) => (
             <tr key={row.key}>
               <td>
-                <span className="key-chip mono" title={row.model ?? undefined}>{row.key}</span>
+                <span className="key-chip mono">{row.key}</span>
+                {row.model && (
+                  <span className="muted small" style={{ marginLeft: 8 }} title={row.model}>
+                    {row.model.split("/").pop()} · {Math.round((row.latencyMs ?? 0) / 100) / 10}s
+                  </span>
+                )}
               </td>
               <td className="source-cell">{row.source}</td>
               <td>
