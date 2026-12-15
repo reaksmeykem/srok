@@ -36,15 +36,16 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
   return (
     <>
       <div className="spread">
-        <div>
+        <div style={{ minWidth: 0 }}>
           <h1>{project.name}</h1>
-          <p className="sub mono" style={{ marginBottom: 0 }}>{project.path}</p>
+          <div className="row" style={{ gap: 8, marginTop: 6 }}>
+            <span className="sub mono" style={{ margin: 0 }}>{project.path}</span>
+            {project.scan && <span className="badge neutral">{project.scan.framework}</span>}
+            {project.scan?.localeFile && <span className="badge neutral">{project.scan.localeFile}</span>}
+            {project.exportedBranch && <span className="badge ok">{project.exportedBranch}</span>}
+          </div>
         </div>
-        <div className="row">
-          {project.scan && <span className="badge neutral">{project.scan.framework}</span>}
-          {project.scan?.localeFile && <span className="badge neutral">{project.scan.localeFile}</span>}
-          {project.exportedBranch && <span className="badge ok">{project.exportedBranch}</span>}
-        </div>
+        <ActionsBar projectId={project.id} remaining={missing.length} hasTranslations={translated > 0} />
       </div>
 
       <Pipeline
@@ -81,13 +82,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             <div className="l">hardcoded strings</div>
             <div className="n">{project.scan?.hardcoded.length ?? 0}</div>
           </div>
-        </div>
-        <div className="toolbar">
-          <ActionsBar
-            projectId={project.id}
-            remaining={missing.length}
-            hasTranslations={translated > 0}
-          />
         </div>
       </div>
 
