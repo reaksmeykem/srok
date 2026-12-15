@@ -110,7 +110,7 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 .sub { color: var(--muted); margin: 0 0 20px; }
 
 .card {
-  background: var(--panel);
+  background: transparent;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 24px;
@@ -179,7 +179,7 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
   display: inline-flex;
   gap: 2px;
   padding: 3px;
-  background: var(--bg);
+  background: var(--panel);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
@@ -194,7 +194,7 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 }
 .segmented button:hover { background: transparent; color: var(--text); }
 .segmented button.active {
-  background: var(--panel);
+  background: var(--bg);
   border: 1px solid var(--border);
   color: var(--text);
 }
@@ -206,7 +206,7 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 }
 .tile {
   position: relative;
-  background: var(--bg);
+  background: var(--panel);
   border-radius: var(--radius);
   padding: 14px 16px;
 }
@@ -221,7 +221,8 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 .tile.warn .tile-icon { color: var(--warn); }
 .tile .n { margin-top: 6px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .tile .l { font-size: 12px; color: var(--muted); }
-.toolbar { display: flex; justify-content: flex-end; margin-top: 18px; }
+.toolbar { display: flex; justify-content: flex-end; margin-top: 16px; }
+.summary { margin-bottom: 26px; }
 
 .project-grid {
   display: grid;
@@ -229,7 +230,7 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
   gap: 16px;
 }
 .project-card {
-  background: var(--panel);
+  background: transparent;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px;
@@ -257,7 +258,7 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 .progress {
   height: 6px;
   border-radius: var(--radius);
-  background: #e8e8ed;
+  background: rgba(0, 0, 0, 0.08);
   overflow: hidden;
 }
 .progress > div {
@@ -328,7 +329,7 @@ th {
   letter-spacing: 0.06em;
 }
 thead th {
-  background: var(--panel-2);
+  background: var(--panel);
   padding-top: 9px;
   padding-bottom: 9px;
   border-bottom: 1px solid var(--border);
@@ -470,7 +471,7 @@ td { overflow-wrap: break-word; }
 }
 .glossary-head {
   padding: 9px 16px;
-  background: var(--panel-2);
+  background: var(--panel);
   border-bottom: 1px solid var(--border);
   font-size: 11px;
   font-weight: 600;

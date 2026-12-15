@@ -54,7 +54,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
         approved={approved}
       />
 
-      <div className="card">
+      <div className="summary">
         <div className="tiles">
           <div className="tile">
             <IconList className="tile-icon" />
