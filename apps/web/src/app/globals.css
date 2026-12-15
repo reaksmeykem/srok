@@ -465,7 +465,7 @@ button.cell-display.khmer { font-family: var(--khmer); line-height: 1.55; }
 button.state-btn {
   padding: 0;
   background: transparent;
-  border: 1px solid transparent;
+  border: 1px solid var(--border-strong);
   color: var(--muted);
 }
 button.state-btn:hover { background: rgba(52, 199, 89, 0.1); border-color: var(--ok); color: var(--ok); }
@@ -538,12 +538,12 @@ button.row-remove {
   height: 32px;
   padding: 0;
   justify-self: end;
-  border: 1px solid transparent;
+  border: 1px solid var(--border-strong);
   border-radius: 50%;
   background: transparent;
   color: var(--muted);
 }
-button.row-remove:hover { background: rgba(215, 0, 21, 0.08); color: var(--error); }
+button.row-remove:hover { background: rgba(215, 0, 21, 0.08); border-color: var(--error); color: var(--error); }
 .glossary-empty { padding: 18px 16px; margin: 0; border-bottom: 1px solid var(--border); }
 .glossary-foot {
   display: flex;
