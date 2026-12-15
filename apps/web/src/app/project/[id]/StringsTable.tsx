@@ -68,14 +68,14 @@ export default function StringsTable({ projectId, items }: { projectId: string; 
             <th style={{ width: "26%" }}>Key</th>
             <th style={{ width: "28%" }}>English</th>
             <th style={{ width: "38%" }}>Khmer</th>
-            <th className="status-col">Approved</th>
+            <th className="status-col">Status</th>
           </tr>
         </thead>
         <tbody>
           {visible.map((row) => (
             <tr key={row.key}>
               <td>
-                <div className="mono key-name">{row.key}</div>
+                <span className="key-chip mono">{row.key}</span>
                 {row.model && (
                   <div className="muted small meta" title={row.model}>
                     {row.model.split("/").pop()} · {Math.round((row.latencyMs ?? 0) / 100) / 10}s
