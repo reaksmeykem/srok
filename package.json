@@ -1,0 +1,22 @@
+{
+  "name": "srok",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Khmer-first app localizer: repo in, reviewed Khmer PR out.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @srok/web",
+    "build": "npm run build -w @srok/web",
+    "start": "npm run start -w @srok/web",
+    "typecheck": "tsc -p packages/core/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
+    "srok": "tsx packages/core/src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}

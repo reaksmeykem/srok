@@ -1,0 +1,62 @@
+import { khmerRatio } from "./khmer";
+import type { Glossary, Project, QaFlag, TranslationItem } from "./types";
+
+const OVERFLOW_RATIO = 2.6;
+
+export function checkItem(item: TranslationItem, glossary: Glossary): QaFlag[] {
+  const flags: QaFlag[] = [];
+  const dnt = glossary.entries.filter((e) => e.doNotTranslate).map((e) => e.term.toLowerCase());
+
+  if (item.translation === item.source && /[a-zA-Z]{3,}/.test(item.source)) {
+    const isDnt = dnt.some((t) => item.source.toLowerCase().includes(t));
+    if (!isDnt) {
+      flags.push({ code: "untranslated", severity: "error", message: "Identical to source (not translated)" });
+    }
+  }
+
+  if (item.translation && khmerRatio(item.translation) < 0.4) {
+    const isDnt = dnt.some((t) => item.source.toLowerCase().includes(t));
+    if (!isDnt) {
+      flags.push({ code: "no-khmer", severity: "warn", message: "Little or no Khmer script in translation" });
+    }
+  }
+
+  const ratio = item.translation.length / Math.max(item.source.length, 1);
+  if (item.source.length >= 8 && ratio > OVERFLOW_RATIO) {
+    flags.push({
+      code: "overflow-risk",
+      severity: "warn",
+      message: `Translation is ${ratio.toFixed(1)}× longer than source — may overflow buttons/labels`,
+    });
+  }
+
+  for (const entry of glossary.entries) {
+    if (entry.doNotTranslate) continue;
+    const sourceHas = item.source.toLowerCase().includes(entry.term.toLowerCase());
+    const translationHas = entry.translation
+      .split(/[/,、]/)
+      .some((t) => item.translation.includes(t.trim()));
+    if (sourceHas && !translationHas) {
+      flags.push({
+        code: "glossary-missing",
+        severity: "warn",
+        message: `Glossary: "${entry.term}" should appear as ${entry.translation}`,
+      });
+    }
+  }
+
+  return flags;
+}
+
+export function runQa(project: Project): Project {
+  const translations: Record<string, TranslationItem> = {};
+  for (const [key, item] of Object.entries(project.translations)) {
+    translations[key] = { ...item, qa: item.translation ? checkItem(item, project.glossary) : item.qa };
+  }
+  return { ...project, translations };
+}
+
+export function missingKeys(project: Project): string[] {
+  if (!project.scan) return [];
+  return project.scan.keys.filter((k) => !project.translations[k.key]?.translation).map((k) => k.key);
+}

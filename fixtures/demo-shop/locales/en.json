@@ -1,0 +1,45 @@
+{
+  "nav": {
+    "home": "Home",
+    "menu": "Menu",
+    "checkout": "Checkout",
+    "about": "About us"
+  },
+  "hero": {
+    "title": "Welcome to Borey Coffee",
+    "subtitle": "Small-batch coffee roasted in Phnom Penh",
+    "cta": "Order now",
+    "hours": "Open daily 7:00 - 19:00"
+  },
+  "menu": {
+    "title": "Our menu",
+    "subtitle": "Fresh every morning",
+    "addToCart": "Add to cart",
+    "icedLatte": "Iced latte",
+    "hotLatte": "Hot latte",
+    "coldBrew": "Cold brew",
+    "croissant": "Butter croissant",
+    "price": "Price",
+    "soldOut": "Sold out"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "orderSummary": "Order summary",
+    "subtotal": "Subtotal",
+    "delivery": "Delivery",
+    "freeDelivery": "Free delivery over $10",
+    "total": "Total",
+    "placeOrder": "Place order",
+    "emptyCart": "Your cart is empty",
+    "continueShopping": "Continue shopping",
+    "name": "Full name",
+    "phone": "Phone number",
+    "address": "Delivery address",
+    "notes": "Notes for the barista"
+  },
+  "footer": {
+    "rights": "All rights reserved",
+    "contact": "Contact us",
+    "follow": "Follow us"
+  }
+}
