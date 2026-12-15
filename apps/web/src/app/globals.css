@@ -208,10 +208,10 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 
 .segmented {
   display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  background: var(--bg);
-  border: 1px solid var(--border);
+  gap: 6px;
+  padding: 0;
+  background: transparent;
+  border: none;
   border-radius: var(--radius);
 }
 .segmented button {
