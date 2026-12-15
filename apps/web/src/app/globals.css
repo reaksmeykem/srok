@@ -361,7 +361,7 @@ textarea { resize: vertical; min-height: 38px; }
 .khmer { font-family: var(--khmer); }
 
 table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 10px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th, td { text-align: left; padding: 6px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
 th {
   color: var(--muted);
   font-weight: 600;
@@ -406,8 +406,8 @@ button.cell-display {
   display: block;
   width: 100%;
   height: auto;
-  min-height: 34px;
-  padding: 6px 10px;
+  min-height: 28px;
+  padding: 4px 10px;
   border: 1px solid transparent;
   border-radius: var(--radius);
   background: transparent;
