@@ -465,7 +465,7 @@ button.cell-display.khmer { font-family: var(--khmer); line-height: 1.55; }
 button.state-btn {
   padding: 0;
   background: transparent;
-  border: 1px solid var(--border-strong);
+  border: 1px solid transparent;
   color: var(--muted);
 }
 button.state-btn:hover { background: rgba(52, 199, 89, 0.1); border-color: var(--ok); color: var(--ok); }
