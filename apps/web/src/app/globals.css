@@ -138,6 +138,7 @@ h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 
 .proj-meta-tag.mono { font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); }
 .proj-meta-branch { border-color: rgba(52, 199, 89, 0.35); background: rgba(52, 199, 89, 0.08); color: var(--ok); font-weight: 500; }
 .proj-meta-branch svg { width: 12px; height: 12px; }
+.proj-meta-warn { border-color: rgba(255, 149, 0, 0.35); background: rgba(255, 149, 0, 0.1); color: #b25000; font-weight: 500; }
 
 .card {
   background: var(--panel);

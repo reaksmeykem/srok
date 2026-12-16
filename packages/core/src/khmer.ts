@@ -19,3 +19,31 @@ const KHMER_DIGITS: Record<string, string> = {
 export function toKhmerDigits(text: string): string {
   return text.replace(/[0-9]/g, (d) => KHMER_DIGITS[d] ?? d);
 }
+
+export const ZWSP = "\u200B";
+
+const KHMER_LETTERS = /[ក-៿]/gu;
+
+export function khmerLetterCount(text: string): number {
+  return text.match(KHMER_LETTERS)?.length ?? 0;
+}
+
+// Literal whitespace between two Khmer characters renders as a visible gap;
+// Khmer breaks phrases with ZWSP instead.
+export function hasSpaceInsideKhmer(text: string): boolean {
+  return /[ក-៿]\s+[ក-៿]/u.test(text);
+}
+
+export function hasZwsp(text: string): boolean {
+  return text.includes(ZWSP);
+}
+
+export function hasMixedDigits(text: string): boolean {
+  return /[0-9]/.test(text) && /[០-៩]/.test(text);
+}
+
+// Visual width: Khmer combining marks and coeng vowels sit on the base
+// consonant, so they take no horizontal space.
+export function visualLength(text: string): number {
+  return text.replace(/\p{M}/gu, "").length;
+}

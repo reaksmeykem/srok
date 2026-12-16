@@ -13,6 +13,7 @@
     "start": "npm run start -w @srok/web",
     "typecheck": "tsc -p packages/core/tsconfig.json --noEmit && tsc -p apps/web/tsconfig.json --noEmit",
     "test:scanner": "tsx scripts/test-locale-module.ts",
+    "test:qa": "tsx scripts/test-qa.ts",
     "srok": "tsx packages/core/src/cli.ts"
   },
   "devDependencies": {

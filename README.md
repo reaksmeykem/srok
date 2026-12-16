@@ -20,13 +20,13 @@ npm run dev                         # http://localhost:3210
 
 Click **Try the demo shop** — Srok copies `fixtures/demo-shop` (Borey Coffee, a Next.js app with 40 keys + hardcoded strings) into a fresh git repo, then:
 
-1. **Scan** — finds `locales/en.json` (or an `en.ts` / `en.js` locale module), flattens 40 keys, flags hardcoded UI strings in JSX.
+1. **Scan** — finds `locales/en.json` (or an `en.ts` / `en.js` locale module), flattens 40 keys, flags hardcoded UI strings in JSX, and checks CSS for Khmer webfonts and too-tight `line-height` (warns in the project header).
 2. **Glossary** — brand terms stay in English; `order → ការកម្ម៉ង់`, `checkout → គិតលុយ`, tone = formal.
 3. **Translate** — batches of 20 strings through Nexus `auto`; every batch records the model that actually served it.
-4. **QA** — flags: not translated, no Khmer script, text expansion (overflow risk), glossary violations.
+4. **QA** — flags: not translated, no Khmer script, text expansion (overflow risk, measured by visible width so combining marks don't count), glossary violations, spaces between Khmer words (use ZWSP U+200B), long Khmer strings without ZWSP break points, and mixed Khmer/Arabic digits.
 5. **Review** — fix or approve each string in the table; edits are instant.
 6. **Apply** — writes `locales/km.json` (or `km.ts` next to an `en.ts`, keeping its types and comments) to the target repo.
-7. **Export** — branch `srok/km` + commit, ready for a PR.
+7. **Export** — branch `srok/km` + commit, then pushes and opens a PR with `gh` (with the run receipt in the body); falls back to a `git push` hint when the repo has no remote or `gh` isn't authenticated.
 
 ## CLI
 

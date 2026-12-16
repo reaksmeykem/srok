@@ -16,6 +16,7 @@ export default function ActionsBar({
   const router = useRouter();
   const [busy, setBusy] = useState<string | null>(null);
   const [status, setStatus] = useState("");
+  const [prUrl, setPrUrl] = useState("");
 
   async function run(action: string, label: string) {
     setBusy(action);
@@ -25,6 +26,7 @@ export default function ActionsBar({
       const data = await res.json();
       if (!res.ok) throw new Error(data.error ?? `${label} failed`);
       setStatus(data.message ?? `${label} done`);
+      if (data.prUrl) setPrUrl(data.prUrl);
       router.refresh();
     } catch (err) {
       setStatus(err instanceof Error ? err.message : String(err));
@@ -58,6 +60,11 @@ export default function ActionsBar({
         </button>
       </div>
       {status && <p className="small muted" style={{ marginBottom: 0 }}>{status}</p>}
+      {prUrl && (
+        <p className="small" style={{ marginBottom: 0 }}>
+          <a href={prUrl} target="_blank" rel="noreferrer">{prUrl}</a>
+        </p>
+      )}
     </div>
   );
 }

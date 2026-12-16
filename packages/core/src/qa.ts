@@ -1,7 +1,15 @@
-import { khmerRatio } from "./khmer";
+import {
+  hasMixedDigits,
+  hasSpaceInsideKhmer,
+  hasZwsp,
+  khmerLetterCount,
+  khmerRatio,
+  visualLength,
+} from "./khmer";
 import type { Glossary, Project, QaFlag, TranslationItem } from "./types";
 
 const OVERFLOW_RATIO = 2.6;
+const LONG_KHMER_WITHOUT_ZWSP = 24;
 
 export function checkItem(item: TranslationItem, glossary: Glossary): QaFlag[] {
   const flags: QaFlag[] = [];
@@ -21,13 +29,37 @@ export function checkItem(item: TranslationItem, glossary: Glossary): QaFlag[] {
     }
   }
 
-  const ratio = item.translation.length / Math.max(item.source.length, 1);
+  const ratio = visualLength(item.translation) / Math.max(visualLength(item.source), 1);
   if (item.source.length >= 8 && ratio > OVERFLOW_RATIO) {
     flags.push({
       code: "overflow-risk",
       severity: "warn",
-      message: `Translation is ${ratio.toFixed(1)}× longer than source — may overflow buttons/labels`,
+      message: `Translation is ${ratio.toFixed(1)}× wider than source — may overflow buttons/labels`,
     });
+  }
+
+  if (item.translation) {
+    if (hasSpaceInsideKhmer(item.translation)) {
+      flags.push({
+        code: "khmer-space",
+        severity: "warn",
+        message: "Space between Khmer words — use ZWSP (U+200B) or no break",
+      });
+    }
+    if (khmerLetterCount(item.translation) >= LONG_KHMER_WITHOUT_ZWSP && !hasZwsp(item.translation)) {
+      flags.push({
+        code: "missing-zwsp",
+        severity: "info",
+        message: "Long Khmer string with no ZWSP break points — may wrap mid-word",
+      });
+    }
+    if (hasMixedDigits(item.translation)) {
+      flags.push({
+        code: "mixed-digits",
+        severity: "warn",
+        message: "Mixed Khmer (០-៩) and Arabic (0-9) digits",
+      });
+    }
   }
 
   for (const entry of glossary.entries) {

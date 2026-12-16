@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import type { HardcodedString, KeyEntry, ScanResult } from "./types";
+import type { HardcodedString, KeyEntry, KhmerSetup, ScanResult } from "./types";
 import { isModuleLocaleFile, parseLocaleModule } from "./localemodule";
 
 const SKIP_DIRS = new Set([
@@ -123,6 +123,32 @@ function scanHardcoded(projectPath: string): HardcodedString[] {
   return found;
 }
 
+const CSS_EXT = new Set([".css", ".scss", ".sass", ".less"]);
+const KHMER_FONT_RE = /font-family\s*:[^;}]*(khmer|kantumruy|hanuman|moul|battambang|suwannaphum)/i;
+const UNITLESS_LINE_HEIGHT_RE = /line-height\s*:\s*([0-9]*\.?[0-9]+)\s*(?:!important\s*)?[;}]/gi;
+
+function scanKhmerSetup(projectPath: string): KhmerSetup {
+  let webfont = false;
+  let tightLineHeight = false;
+  walk(projectPath, 6, (file) => {
+    if (!CSS_EXT.has(path.extname(file).toLowerCase())) return;
+    let content: string;
+    try {
+      content = fs.readFileSync(file, "utf8");
+    } catch {
+      return;
+    }
+    if (content.length > 400_000) return;
+    if (KHMER_FONT_RE.test(content)) webfont = true;
+    UNITLESS_LINE_HEIGHT_RE.lastIndex = 0;
+    let m: RegExpExecArray | null;
+    while ((m = UNITLESS_LINE_HEIGHT_RE.exec(content)) !== null) {
+      if (parseFloat(m[1]) <= 1.3) tightLineHeight = true;
+    }
+  });
+  return { webfont, tightLineHeight };
+}
+
 export function scanProject(projectPath: string): ScanResult {
   const framework = detectFramework(projectPath);
   const localeFile = findLocaleFile(projectPath);
@@ -141,6 +167,7 @@ export function scanProject(projectPath: string): ScanResult {
     localeFile: localeFile ? path.relative(projectPath, localeFile).replace(/\\/g, "/") : "",
     keys,
     hardcoded,
+    khmerSetup: scanKhmerSetup(projectPath),
     scannedAt: new Date().toISOString(),
   };
 }

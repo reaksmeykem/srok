@@ -53,6 +53,18 @@ export default async function ProjectPage({ params }: { params: Promise<{ id: st
             <span className="proj-meta-tag mono">{project.scan.localeFile}</span>
           </>
         )}
+        {project.scan?.khmerSetup && !project.scan.khmerSetup.webfont && (
+          <>
+            <span className="proj-meta-sep" />
+            <span className="proj-meta-tag proj-meta-warn">no Khmer webfont</span>
+          </>
+        )}
+        {project.scan?.khmerSetup?.tightLineHeight && (
+          <>
+            <span className="proj-meta-sep" />
+            <span className="proj-meta-tag proj-meta-warn">tight line-height</span>
+          </>
+        )}
         {project.exportedBranch && (
           <>
             <span className="proj-meta-sep" />

@@ -12,11 +12,17 @@ export interface KeyEntry {
   section: string;
 }
 
+export interface KhmerSetup {
+  webfont: boolean;
+  tightLineHeight: boolean;
+}
+
 export interface ScanResult {
   framework: string;
   localeFile: string;
   keys: KeyEntry[];
   hardcoded: HardcodedString[];
+  khmerSetup: KhmerSetup;
   scannedAt: string;
 }
 
@@ -34,7 +40,14 @@ export interface Glossary {
 }
 
 export interface QaFlag {
-  code: "untranslated" | "no-khmer" | "overflow-risk" | "glossary-missing";
+  code:
+    | "untranslated"
+    | "no-khmer"
+    | "overflow-risk"
+    | "glossary-missing"
+    | "khmer-space"
+    | "missing-zwsp"
+    | "mixed-digits";
   severity: Severity;
   message: string;
 }
@@ -86,6 +99,7 @@ export interface Project {
   appliedAt?: string;
   exportedAt?: string;
   exportedBranch?: string;
+  exportedPrUrl?: string;
 }
 
 export interface TranslateResult {
